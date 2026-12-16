@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --cream: #fff7f1;
+  --soft-cream: #fff3ea;
+  --pink: #f4bfd0;
+  --hot-pink: #d84785;
+  --rose: #f0a8c3;
+  --yellow: #f4dd63;
+  --navy: #17307b;
+  --ink: #17141c;
+  --gray: #cfcfd2;
+  --gray-dark: #a7a7aa;
+  --line: #1b1a20;
+  --green: #00ff66;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--ink);
+  background: var(--soft-cream);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* background macanpink yang dibikin lebih kalem */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 247, 241, 0.75), rgba(255, 247, 241, 0.75)),
+    url("assetslogin/macanpink.jpeg");
+  background-size: auto, 420px;
+  background-repeat: repeat;
+  background-position: center;
+  opacity: 1;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.16),
+    rgba(244,191,208,0.14)
+  );
+  z-index: -1;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar {
+  min-height: 62px;
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(#e6e5ed, #c8c7d0);
+  border: 2px solid #1c1922;
+  border-top-color: white;
+  box-shadow: inset 0 2px white, 0 3px 0 #777078;
+  font: 700 14px "DM Mono", monospace;
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--navy);
+  white-space: nowrap;
+  margin-right: auto;
+  font-size: clamp(12px, 1.2vw, 19px);
+}
+
+.brand-icon {
+  background: #ac2c62;
+  color: white;
+  border: 2px solid #171218;
+  width: 42px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: inset 2px 2px #b9c9ff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto; 
+}
+
+.nav-item {
+  white-space: nowrap;
+  text-align: center;
+  min-width: 120px;
+  padding: 8px 12px;
+  background: #dedde3;
+  border: 2px solid #171218;
+  color: #15131a;
+  box-shadow: inset 2px 2px white, 2px 3px 0 #78757c;
+  font-size: 12px;
+}
+
+.nav-item:hover {
+  background: #f3b5ca;
+}
+
+.nav-item.active {
+  background: #f4dd63;
+}
+
+.clock-box {
+  background: #111;
+  color: var(--green);
+  border: 2px solid #222;
+  padding: 7px 10px;
+  font: 700 12px "DM Mono", monospace;
+  box-shadow: inset 1px 1px #555;
+}
+
+/* =========================
+   MAIN LOGIN AREA
+========================= */
+.form-message {
+    margin: 12px 0 16px;
+    padding: 12px 14px;
+    border: 2px solid #d84785;
+    background: #ffe3ef;
+    color: #8a1f4d;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 3px 3px 0 #000;
+}
+
+.form-message.success {
+    background: #e8fff1;
+    border-color: #3e9b68;
+    color: #246142;
+}
+
+.login-page {
+  padding: 34px 20px 50px;
+}
+
+.login-layout {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+/* =========================
+   LEFT DECOR
+========================= */
+.left-decor {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.heart-sticker {
+  position: absolute;
+  top: 16px;
+  left: 10px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #ff66a0;
+  border: 4px solid #fff;
+  box-shadow: 3px 4px 0 rgba(0,0,0,0.15);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 38px;
+  z-index: 3;
+}
+
+.note {
+  position: absolute;
+  top: 36px;
+  right: 8px;
+  background: rgba(255, 248, 242, 0.92);
+  padding: 12px 14px;
+  transform: rotate(-8deg);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3c2630;
+  box-shadow: 3px 4px 0 rgba(0,0,0,0.1);
+  font-family: "Poppins", sans-serif;
+}
+
+.login-girl {
+  width: 100%;
+  max-width: 220px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(5px 8px 8px rgba(0,0,0,0.14));
+}
+
+.cheros-badge {
+  position: absolute;
+  bottom: 35px;
+  left: 24px;
+  background: #fff;
+  color: #d43a7d;
+  border: 3px solid #d43a7d;
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-weight: 800;
+  font-size: 18px;
+  transform: rotate(-12deg);
+  box-shadow: 3px 4px 0 rgba(0,0,0,0.12);
+  z-index: 4;
+}
+
+/* =========================
+   LOGIN BOX
+========================= */
+
+.login-box {
+  background: linear-gradient(#d6d6d8, #c5c5c7);
+  border: 3px solid var(--line);
+  box-shadow: 7px 8px 0 rgba(0,0,0,0.18);
+  max-width: 520px;
+}
+
+.login-titlebar {
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 13px "DM Mono", monospace;
+  border-bottom: 2px solid var(--line);
+}
+
+.mini-controls {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.login-content {
+  padding: 26px 28px 24px;
+}
+
+.lock-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #ffd8e7;
+  border: 3px solid var(--hot-pink);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  color: var(--hot-pink);
+}
+
+.login-content h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #13275d;
+}
+
+.subtitle {
+  margin: 6px 0 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #414141;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #202020;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  margin-bottom: 16px;
+  border: 1.8px solid #7f7f84;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus {
+  border-color: var(--hot-pink);
+  box-shadow: 0 0 0 2px rgba(216, 71, 133, 0.12);
+}
+
+.form-row {
+  margin: -3px 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.remember-me input {
+  accent-color: #2f7df6;
+}
+
+.forgot-link {
+  font-size: 12px;
+  color: #ef5f8a;
+  font-weight: 500;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.session-check {
+  background: #edf5ff;
+  border: 1px solid #9bb8de;
+  color: #1b56a9;
+  padding: 11px 12px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.session-check span {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  height: 48px;
+  border: 2px solid #2d2a16;
+  background: linear-gradient(#f9e76a, #efd54e);
+  color: #111;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: inset 1px 1px rgba(255,255,255,0.8), 2px 3px 0 rgba(0,0,0,0.18);
+  transition: 0.15s;
+}
+
+.login-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+.register-text {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #444;
+}
+
+.register-text a {
+  color: #e34f88;
+  font-weight: 600;
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 950px) {
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .brand {
+    margin-right: 0;
+  }
+
+
+  .login-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .left-decor {
+    min-height: 320px;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .note {
+    right: 25px;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .nav-item {
+    min-width: 0;
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+
+  .login-page {
+    padding: 20px 12px 30px;
+  }
+
+  .login-box {
+    width: 100%;
+  }
+
+  .login-content {
+    padding: 20px 16px;
+  }
+
+  .login-content h1 {
+    font-size: 18px;
+  }
+
+  .left-decor {
+    min-height: 250px;
+  }
+
+  .heart-sticker {
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+  }
+
+  .note {
+    font-size: 11px;
+    padding: 10px 12px;
+  }
+}

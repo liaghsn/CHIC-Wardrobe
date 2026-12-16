@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIC WARDROBE | Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <!-- =========================
+       TOPBAR
+  ========================== -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">✿</span>
+      <span>CHIC WARDROBE</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="nav-item" href="signup.html">♟ &nbsp;Sign Up</a>
+      <a class="nav-item active" href="login.html">⚿ &nbsp;Login</a>
+    </nav>
+  </header>
+
+
+  <!-- =========================
+       LOGIN SECTION
+  ========================== -->
+  <main class="login-page">
+
+    <section class="login-layout">
+
+      <!-- LEFT DECOR -->
+      <div class="left-decor">
+
+        <div class="heart-sticker">♥</div>
+
+        <div class="note">
+          Good style<br>
+          Good mood<br>
+          Always ♡
+        </div>
+      </div>
+
+
+      <!-- LOGIN BOX -->
+      <section class="login-box">
+
+        <div class="login-titlebar">
+          <span>🔑 &nbsp;Authenticate User - Login.exe</span>
+          <span class="mini-controls">▁ □ ×</span>
+        </div>
+
+        <div class="login-content">
+
+          <div class="lock-icon">🔒</div>
+
+          <h1>Login Chic Wardrobe</h1>
+          <p class="subtitle">Please enter your username &amp; password!</p>
+
+          <div id="login-message" class="form-message" style="display: none;"></div>
+
+          <form action="login_process.php" method="POST">
+
+            <label for="username">USERNAME / EMAIL:</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="cher_horowitz"
+              required
+            >
+
+            <label for="password">PASSWORD:</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••••"
+              required
+            >
+
+            <div class="form-row">
+              <label class="remember-me">
+                <input type="checkbox" />
+                Remember Me
+              </label>
+            </div>
+
+            <button type="submit" class="login-btn">
+              ➜ &nbsp; LOG IN
+            </button>
+          </form>
+
+          <p class="register-text">
+            Don't have an account?
+            <a href="signup.html">Sign up here</a>
+          </p>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    // TAMPILKAN PESAN ERROR / SUKSES DARI URL
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    const success = params.get("success");
+    const messageBox = document.getElementById("login-message");
+
+    if (messageBox) {
+        if (error === "wrong") {
+            messageBox.style.display = "block";
+            messageBox.textContent = "❌ Username or password wrong. Please Try Again!";
+        } else if (error === "empty") {
+            messageBox.style.display = "block";
+            messageBox.textContent = "⚠️ Username/email and password must be filled!";
+        } else if (success === "signup") {
+            messageBox.style.display = "block";
+            messageBox.classList.add("success");
+            messageBox.textContent = "Your account is ready. Let’s get you signed in";
+        }
+    }
+  </script>
+
+</body>
+</html>

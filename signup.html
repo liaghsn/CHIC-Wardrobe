@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIC WARDROBE | Sign Up</title>
+  <!-- Menghubungkan ke file CSS yang sama -->
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <!-- =========================
+       TOPBAR
+  ========================== -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">✿</span>
+      <span>CHIC WARDROBE</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="nav-item active" href="signup.html">♟ &nbsp;Sign Up</a>
+      <a class="nav-item" href="login.html">⚿ &nbsp;Login</a>
+    </nav>
+  </header>
+
+
+  <!-- =========================
+       SIGNUP SECTION
+  ========================== -->
+  <main class="login-page">
+
+    <section class="login-layout">
+
+      <!-- LEFT DECOR -->
+      <div class="left-decor">
+
+        <div class="heart-sticker">♥</div>
+
+        <div class="note">
+          Style is a<br>
+          choice<br>
+          Always ♡
+        </div>
+      </div>
+
+
+      <!-- SIGNUP BOX -->
+      <section class="login-box">
+
+        <div class="login-titlebar">
+          <span>👤 &nbsp;Create Account - Signup.exe</span>
+          <span class="mini-controls">▁ □ ×</span>
+        </div>
+
+        <div class="login-content">
+
+          <div class="lock-icon" style="background: #ffd8e7; color: var(--hot-pink);">👤</div>
+
+          <h1>Create New Account</h1>
+          <p class="subtitle">Let's start your fashion journey!</p>
+
+          <form action="signup_process.php" method="POST">
+
+            <label for="fullname">FULL NAME:</label>
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              placeholder="Cher Horowitz"
+              required
+            >
+            
+            <label for="email">EMAIL:</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="cher@example.com"
+                required
+            >
+
+            <label for="username">USERNAME:</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="cher_horowitz"
+                required
+            >
+
+
+            <label for="password">PASSWORD:</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••••"
+              required
+            >
+
+            <label for="confirm-password">CONFIRM PASSWORD:</label>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirmPassword"
+              placeholder="••••••••••"
+              required
+            >
+
+            <button type="submit" class="login-btn" style="margin-top: 6px;">
+              ➜ &nbsp; SIGN UP
+            </button>
+          </form>
+
+          <p class="register-text">
+            Already have an account?
+            <a href="login.html">Log in here</a>
+          </p>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+</body>
+</html>
