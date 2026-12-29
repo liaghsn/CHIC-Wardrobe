@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store | CHIC WARDROBE</title>
+<link rel="stylesheet" href="assets/css/chic.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="dashboard.html">✿ CHIC WARDROBE</a>
+  <nav>
+    <a href="dashboard.html">HOME</a>
+    <a href="mix-match.html">MIX & MATCH</a>
+    <a class="active" href="preloved.html">STORE</a>
+    <a href="my-home.html">MY HOME</a>
+  </nav>
+  <span class="window-buttons">_　□　×</span>
+</header>
+<main class="wrap">
+  <section class="page-hero paper">
+    <span class="tape">A Little Treasure Hunt ♡</span>
+    <p class="eyebrow">02 / THE CHIC WARDROBE STORE</p>
+    <h1>FIND YOUR NEXT<br><em>FAVORITE THING.</em></h1>
+    <p>Shop individual wardrobe pieces or discover a whole outfit styled and sold as one set. Every piece deserves its next main-character moment.</p>
+    <span class="script hero-note">shop the edit</span>
+  </section>
+
+  <section class="window">
+    <div class="titlebar"><b>✿ CHIC WARDROBE — THE STORE</b><span>_ □ ×</span></div>
+    <div class="market">
+      <div class="market-banner">
+        <div>
+          <p class="eyebrow">BUY A PIECE · SELL A LOOK</p>
+          <h2>One closet,<br>so many possibilities.</h2>
+          <small>SHOP SINGLE ITEMS OR COMPLETE OUTFIT SETS ♡</small>
+        </div>
+        <button class="button" id="openSellForm" type="button">SELL AN ITEM / OUTFIT ♡</button>
+      </div>
+
+      <section class="sell-panel panel" id="sellPanel" hidden>
+        <p class="eyebrow">YOUR LITTLE STORE COUNTER</p>
+        <h2 id="sellFormHeading">List a new treasure ♡</h2>
+        <p class="sell-intro">Your photo comes from Mix & Match. Add the price and details before publishing it in the Store.</p>
+        <form id="listingForm">
+          <input type="hidden" id="listingKind" value="item">
+          <label class="store-field">LISTING NAME
+            <input id="listingTitle" type="text" maxlength="100" placeholder="e.g. Pink cardigan" required>
+          </label>
+          <div class="store-form-row">
+            <label class="store-field">CATEGORY
+              <select id="listingCategory" required>
+                <option>Other</option><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Dresses</option><option>Bags</option><option>Shoes</option><option>Accessories</option><option>Complete Outfit</option>
+              </select>
+            </label>
+            <label class="store-field">PRICE (IDR)
+              <input id="listingPrice" type="number" min="1000" step="1000" placeholder="e.g. 85000" required>
+            </label>
+          </div>
+          <label class="store-field">ADD / REPLACE PHOTO (OPTIONAL)
+            <input id="listingPhoto" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="store-form-row">
+            <label class="store-field">LISTING TYPE
+              <select id="listingType" required><option value="preloved">Preloved</option><option value="new">New</option></select>
+            </label>
+            <label class="store-field">CONDITION
+            <select id="listingCondition" required>
+              <option>New with tags</option><option>New without tags</option><option>Like new</option><option selected>Very good</option><option>Good</option><option>Fair</option>
+            </select>
+            </label>
+          </div>
+          <label class="store-field">DESCRIPTION
+            <textarea id="listingDescription" rows="3" maxlength="500" placeholder="Tell buyers a little about this piece or outfit..."></textarea>
+          </label>
+          <div class="listing-preview-wrap"><span class="eyebrow">PHOTO PREVIEW</span><div id="listingPreview" class="listing-preview"></div></div>
+          <div class="save-row">
+            <button class="button" type="submit">POST TO STORE ♡</button>
+            <button class="button secondary" id="cancelListing" type="button">CANCEL</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="filters">
+        <input id="searchProduct" type="search" placeholder="Search your next treasure...">
+        <select id="filterCategory">
+          <option value="all">All categories</option><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Dresses</option><option>Bags</option><option>Shoes</option><option>Accessories</option><option>Complete Outfit</option>
+        </select>
+      </div>
+      <p class="eyebrow" id="storeListings">FRESH FINDS — LISTED WITH LOVE ♡</p>
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">BUY A PIECE · SELL A LOOK · CHIC WARDROBE ♡</footer>
+<script src="assets/js/preloved.js"></script>
+</body>
+</html>
